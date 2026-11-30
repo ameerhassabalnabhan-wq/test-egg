@@ -8,6 +8,16 @@
 <style>
 * {
     box-sizing: border-box;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+input {
+    -webkit-user-select: auto;
+    user-select: auto;
 }
 
 html, body {
@@ -26,6 +36,40 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    transition: filter 0.15s ease;
+}
+
+/* طبقة الحماية ضد السكرين شوت */
+body.privacy-blur {
+    filter: blur(25px) brightness(0.1);
+}
+
+#antiScreenshotShield {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000000;
+    color: #C9A24D;
+    z-index: 99999;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 20px;
+}
+
+@media print {
+    body * {
+        display: none !important;
+    }
+    body::after {
+        content: "غير مسموح بطباعة أو تصوير هذه الصفحة";
+        display: block;
+        text-align: center;
+        font-size: 24px;
+        margin-top: 100px;
+    }
 }
 
 .container {
@@ -34,7 +78,7 @@ body {
     background: #070707;
     padding: 25px;
     border-radius: 22px;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
 }
 
 .header {
@@ -135,7 +179,7 @@ button:active {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.92);
+    background: rgba(0, 0, 0, 0.94);
     z-index: 9999;
     justify-content: center;
     align-items: center;
@@ -148,6 +192,8 @@ button:active {
     max-height: 70vh;
     border-radius: 18px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    pointer-events: auto;
+    -webkit-touch-callout: default;
 }
 
 #previewModal p {
@@ -201,7 +247,12 @@ button:active {
 </style>
 </head>
 
-<!-- <body> 
+<body oncontextmenu="return false;">
+
+<!-- شاشة حماية سوداء عند محاولة السكرين شوت -->
+<div id="antiScreenshotShield">
+    🔒 المحتوى محمي — يُرجى استخدام زر "التقاط صورة النسبة" فقط
+</div>
 
 <div class="container">
 
@@ -254,7 +305,7 @@ button:active {
     <img id="resultImg" src="" alt="Fertility Report">
     <p>اضغط على "تنزيل" أو اضغط مطولاً على الصورة لحفظها في الاستوديو</p>
     <div class="modal-buttons">
-        <a id="downloadLink" class="download-btn" download="Amir-Hassan-Fertility.png">⬇️ تنزيل</a>
+        <a id="downloadLink" class="download-btn" href="#" download="Amir-Hassan-Fertility.png">⬇️ تنزيل</a>
         <button class="close-btn" onclick="closeModal()">إغلاق</button>
     </div>
 </div>
@@ -262,7 +313,12 @@ button:active {
 <script>
 const cagesInput = document.getElementById("cages");
 const infertileInput = document.getElementById("infertile");
+const shield = document.getElementById("antiScreenshotShield");
+const previewModal = document.getElementById("previewModal");
+
 let currentPercentage = "0.00%";
+let isDownloading = false;
+let currentBlobUrl = null;
 
 function calculate() {
     const cages = Number(cagesInput.value) || 0;
@@ -308,11 +364,11 @@ function captureImage() {
     }
 
     calculate();
+    isDownloading = true;
 
-    // إنشاء لوحة رسم عالية الدقة (3x) بدون الحاجة لأي مكتبة خارجية
     const scale = 3;
     const width = 380;
-    const height = 390;
+    const height = 435;
 
     const canvas = document.createElement("canvas");
     canvas.width = width * scale;
@@ -324,6 +380,12 @@ function captureImage() {
     // 1. الخلفية الرئيسية الداكنة
     ctx.fillStyle = "#111111";
     ctx.fillRect(0, 0, width, height);
+
+    // إطار ذهبي خارجي خفيف
+    drawRoundedRect(ctx, 8, 8, width - 16, height - 16, 18);
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "#3B3324";
+    ctx.stroke();
 
     // 2. العنوان الرئيسي
     ctx.textAlign = "center";
@@ -361,32 +423,62 @@ function captureImage() {
     ctx.lineWidth = 1;
     ctx.stroke();
 
+    // الاسم والصفة
     ctx.fillStyle = "#C9A24D";
-    ctx.font = "bold 16px Arial, sans-serif";
-    ctx.fillText("Amir Hassan", width / 2, 326);
+    ctx.font = "bold 17px Arial, sans-serif";
+    ctx.fillText("Amir Hassan", width / 2, 324);
 
     ctx.fillStyle = "#B7B0A0";
-    ctx.font = "14px Arial, sans-serif";
-    ctx.fillText("Programmer & Developer", width / 2, 352);
+    ctx.font = "13px Arial, sans-serif";
+    ctx.fillText("Programmer & Developer", width / 2, 348);
 
-    // تحويل الرسم إلى صورة وعرضها وحفظها
-    const imgData = canvas.toDataURL("image/png");
+    // الأرقام (الأول ظاهر والثاني مشفر)
+    ctx.direction = "ltr";
+    ctx.fillStyle = "#E8D19A";
+    ctx.font = "bold 13px Arial, sans-serif";
+    ctx.fillText("+964 7512535942", width / 2, 378);
 
-    document.getElementById("resultImg").src = imgData;
-    document.getElementById("downloadLink").href = imgData;
-    document.getElementById("previewModal").style.display = "flex";
+    ctx.fillStyle = "#9E9685";
+    ctx.font = "bold 13px Arial, sans-serif";
+    ctx.fillText("+964 773405****", width / 2, 402);
 
-    // محاولة التنزيل التلقائي
-    const link = document.createElement("a");
-    link.download = "Amir-Hassan-Fertility.png";
-    link.href = imgData;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    // استخدام toBlob السريع والمضمون لجميع المتصفحات والهواتف
+    canvas.toBlob(function(blob) {
+        if (!blob) {
+            isDownloading = false;
+            return;
+        }
+
+        if (currentBlobUrl) {
+            URL.revokeObjectURL(currentBlobUrl);
+        }
+        currentBlobUrl = URL.createObjectURL(blob);
+
+        const resultImg = document.getElementById("resultImg");
+        const downloadLink = document.getElementById("downloadLink");
+
+        resultImg.src = currentBlobUrl;
+        downloadLink.href = currentBlobUrl;
+        previewModal.style.display = "flex";
+
+        // التنزيل التلقائي الآمن
+        try {
+            const link = document.createElement("a");
+            link.download = "Amir-Hassan-Fertility.png";
+            link.href = currentBlobUrl;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        } catch (err) {}
+
+        setTimeout(() => {
+            isDownloading = false;
+        }, 1200);
+    }, "image/png");
 }
 
 function closeModal() {
-    document.getElementById("previewModal").style.display = "none";
+    previewModal.style.display = "none";
 }
 
 function resetCalculator() {
@@ -394,6 +486,60 @@ function resetCalculator() {
     infertileInput.value = "";
     calculate();
 }
+
+// ==================== نظام الحماية ضد السكرين شوت ====================
+function activateShield(durationMs = 2000) {
+    if (isDownloading) return;
+    shield.style.display = "flex";
+    document.body.classList.add("privacy-blur");
+    setTimeout(() => {
+        shield.style.display = "none";
+        document.body.classList.remove("privacy-blur");
+    }, durationMs);
+}
+
+document.addEventListener("keydown", function(e) {
+    if (
+        e.key === "PrintScreen" ||
+        e.key === "F12" ||
+        (e.ctrlKey && ["s", "S", "p", "P", "u", "U", "c", "C"].includes(e.key)) ||
+        (e.metaKey && e.shiftKey && ["3", "4", "5", "s", "S"].includes(e.key))
+    ) {
+        e.preventDefault();
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText("").catch(() => {});
+        }
+        activateShield(2500);
+    }
+});
+
+document.addEventListener("visibilitychange", function() {
+    if (isDownloading) return;
+    if (document.hidden) {
+        shield.style.display = "flex";
+        document.body.classList.add("privacy-blur");
+    } else {
+        setTimeout(() => {
+            shield.style.display = "none";
+            document.body.classList.remove("privacy-blur");
+        }, 500);
+    }
+});
+
+window.addEventListener("blur", function() {
+    if (isDownloading || previewModal.style.display === "flex") return;
+    if (document.activeElement !== cagesInput && document.activeElement !== infertileInput) {
+        shield.style.display = "flex";
+        document.body.classList.add("privacy-blur");
+    }
+});
+
+window.addEventListener("focus", function() {
+    setTimeout(() => {
+        shield.style.display = "none";
+        document.body.classList.remove("privacy-blur");
+    }, 400);
+});
 
 calculate();
 </script>

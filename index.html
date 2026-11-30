@@ -3,11 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Hatchery Fertility Calculator</title>
+<title>Hatchery Fertility Calculator - Amir Hassan</title>
 
 <style>
 * {
     box-sizing: border-box;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+input {
+    -webkit-user-select: auto;
+    user-select: auto;
 }
 
 html, body {
@@ -32,43 +40,93 @@ body {
     width: 100%;
     max-width: 430px;
     background: #070707;
-    padding: 25px;
+    padding: 22px;
     border-radius: 22px;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+
+/* بطاقة السيرة الذاتية في الواجهة الرئيسية */
+.profile-card {
+    background: linear-gradient(145deg, #161616, #0d0d0d);
+    border: 1px solid #C9A24D;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.profile-info {
+    text-align: right;
+}
+
+.profile-info h2 {
+    margin: 0;
+    color: #E8D19A;
+    font-size: 17px;
+}
+
+.profile-info span {
+    display: block;
+    margin-top: 4px;
+    color: #9ca3af;
+    font-size: 12px;
+}
+
+.cv-btn {
+    background: #C9A24D;
+    color: #070707;
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 13px;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(201, 162, 77, 0.25);
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.cv-btn:active {
+    transform: scale(0.96);
+    background: #b58e3b;
 }
 
 .header {
     text-align: center;
-    margin-bottom: 25px;
+    margin-bottom: 22px;
 }
 
 .header h1 {
     color: #bea200;
-    font-size: 25px;
-    margin: 0 0 8px;
+    font-size: 24px;
+    margin: 0 0 6px;
 }
 
 .header p {
     color: #ffffff;
-    font-size: 14px;
+    font-size: 13px;
     margin: 0;
+    opacity: 0.85;
 }
 
 .input-group {
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 label {
     display: block;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     color: #ff5050;
     font-weight: bold;
+    font-size: 15px;
 }
 
 input {
     width: 100%;
-    padding: 15px;
-    font-size: 20px;
+    padding: 14px;
+    font-size: 19px;
     border: 1px solid #dbe5df;
     border-radius: 12px;
     outline: none;
@@ -79,32 +137,33 @@ input:focus {
     border-color: #2a8056;
 }
 
-.result {
-    margin-top: 25px;
-    background: #1b6042;
-    color: white;
-    padding: 25px 15px;
-    border-radius: 18px;
+.status-box {
+    margin-top: 20px;
+    background: #141414;
+    border: 1px dashed #C9A24D;
+    color: #E8D19A;
+    padding: 16px 14px;
+    border-radius: 16px;
     text-align: center;
 }
 
-.result h3 {
+.status-box h3 {
     margin: 0;
-    font-size: 15px;
-    font-weight: normal;
-    opacity: 0.9;
+    font-size: 14px;
+    color: #bea200;
 }
 
-.result h2 {
-    font-size: 48px;
-    margin: 15px 0 0;
+.status-box p {
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: #cbd5e1;
 }
 
 .buttons {
-    margin-top: 20px;
+    margin-top: 18px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
 }
 
 button {
@@ -130,32 +189,12 @@ button:active {
     transform: scale(0.98);
 }
 
-/* قسم السي في / التوقيع في الواجهة الرئيسية */
-.main-footer {
-    text-align: center;
-    border-top: 1px solid #262626;
-    padding-top: 18px;
-    margin-top: 25px;
-    line-height: 1.7;
-}
-
-.main-footer strong {
-    color: #C9A24D;
-    font-size: 16px;
-    display: block;
-}
-
-.main-footer span {
-    color: #B7B0A0;
-    font-size: 13px;
-}
-
-/* نافذة معاينة وحفظ الصورة */
+/* نافذة عرض وحفظ الصورة */
 #previewModal {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.92);
+    background: rgba(0, 0, 0, 0.95);
     z-index: 9999;
     justify-content: center;
     align-items: center;
@@ -168,6 +207,8 @@ button:active {
     max-height: 70vh;
     border-radius: 18px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    pointer-events: auto;
+    -webkit-touch-callout: default;
 }
 
 #previewModal p {
@@ -206,24 +247,29 @@ button:active {
 }
 
 @media (max-width: 380px) {
-    body {
-        padding: 12px;
-    }
-
-    .container {
-        padding: 18px;
-    }
-
-    .result h2 {
-        font-size: 40px;
-    }
+    body { padding: 12px; }
+    .container { padding: 16px; }
+    .profile-info h2 { font-size: 15px; }
+    .cv-btn { padding: 9px 11px; font-size: 12px; }
 }
 </style>
 </head>
 
-<body>
+<body oncontextmenu="return false;">
 
 <div class="container">
+
+    <!-- بطاقة التعريف ورابط السيرة الذاتية في الواجهة الرئيسية -->
+    <div class="profile-card">
+        <div class="profile-info">
+            <h2>Amir Hassan</h2>
+            <span>Programmer & Developer</span>
+        </div>
+        <!-- 👇👇 ضع رابط سيرتك الذاتية مكان "ضع_رابط_ملفك_الشخصي_هنا" في السطر التالي 👇👇 -->
+        <a href="ضع_رابط_ملفك_الشخصي_هنا" target="_blank" rel="noopener noreferrer" class="cv-btn">
+            📄 السيرة الذاتية (CV)
+        </a>
+    </div>
 
     <div class="header">
         <h1>🥚 حساب نسبة الخصوبة</h1>
@@ -232,34 +278,22 @@ button:active {
 
     <div class="input-group">
         <label>عدد الأقفاص المفحوصة</label>
-        <input
-            type="number"
-            id="cages"
-            min="0"
-            inputmode="numeric"
-            placeholder="عدد الأقفاص"
-        >
+        <input type="number" id="cages" min="0" inputmode="numeric" placeholder="أدخل عدد الأقفاص">
     </div>
 
     <div class="input-group">
         <label>عدد البيض غير المخصب</label>
-        <input
-            type="number"
-            id="infertile"
-            min="0"
-            inputmode="numeric"
-            placeholder="عدد البيض غير المخصب"
-        >
+        <input type="number" id="infertile" min="0" inputmode="numeric" placeholder="أدخل عدد البيض غير المخصب">
     </div>
 
-    <div class="result">
-        <h3>نسبة الخصوبة</h3>
-        <h2 id="percentage">0.00%</h2>
+    <div class="status-box" id="statusBox">
+        <h3>🔒 النسبة مخفية للحماية</h3>
+        <p id="statusText">أدخل البيانات ثم اضغط على الزر أدناه لعرض وحفظ صورة النسبة</p>
     </div>
 
     <div class="buttons">
-        <button class="capture" onclick="captureImage()">
-            📸 التقاط صورة النسبة
+        <button class="capture" onclick="showAndSaveImage()">
+            📊 عرض النسبة وحفظها كصورة
         </button>
 
         <button class="reset" onclick="resetCalculator()">
@@ -267,20 +301,14 @@ button:active {
         </button>
     </div>
 
-    <!-- السي في والتوقيع في الواجهة الرئيسية -->
-    <div class="main-footer">
-        <strong>Amir Hassan</strong>
-        <span>Programmer & Developer</span>
-    </div>
-
 </div>
 
 <!-- نافذة عرض وحفظ الصورة -->
 <div id="previewModal">
     <img id="resultImg" src="" alt="Fertility Report">
-    <p>اضغط على "تنزيل" أو اضغط مطولاً على الصورة لحفظها في الاستوديو</p>
+    <p>تم تجهيز وحفظ التقرير المصور — اضغط "تنزيل" أو اضغط مطولاً على الصورة للحفظ</p>
     <div class="modal-buttons">
-        <a id="downloadLink" class="download-btn" download="Amir-Hassan-Fertility.png">⬇️ تنزيل</a>
+        <a id="downloadLink" class="download-btn" href="#" download="Amir-Hassan-Fertility.png">⬇️ تنزيل</a>
         <button class="close-btn" onclick="closeModal()">إغلاق</button>
     </div>
 </div>
@@ -288,9 +316,26 @@ button:active {
 <script>
 const cagesInput = document.getElementById("cages");
 const infertileInput = document.getElementById("infertile");
-let currentPercentage = "0.00%";
+const statusText = document.getElementById("statusText");
+const previewModal = document.getElementById("previewModal");
 
-function calculate() {
+let currentBlobUrl = null;
+
+function updateStatus() {
+    const cages = Number(cagesInput.value) || 0;
+    if (cages > 0) {
+        statusText.textContent = "✅ البيانات جاهزة — اضغط على الزر لعرض وحفظ الصورة";
+        statusText.style.color = "#4ade80";
+    } else {
+        statusText.textContent = "أدخل البيانات ثم اضغط على الزر أدناه لعرض وحفظ صورة النسبة";
+        statusText.style.color = "#cbd5e1";
+    }
+}
+
+cagesInput.addEventListener("input", updateStatus);
+infertileInput.addEventListener("input", updateStatus);
+
+function computePercentage() {
     const cages = Number(cagesInput.value) || 0;
     const infertile = Number(infertileInput.value) || 0;
 
@@ -300,17 +345,11 @@ function calculate() {
     const fertileEggs = totalEggs - totalInfertile;
 
     let percentage = 0;
-
     if (totalEggs > 0 && fertileEggs >= 0) {
         percentage = (fertileEggs / totalEggs) * 100;
     }
-
-    currentPercentage = percentage.toFixed(2) + "%";
-    document.getElementById("percentage").textContent = currentPercentage;
+    return percentage.toFixed(2) + "%";
 }
-
-cagesInput.addEventListener("input", calculate);
-infertileInput.addEventListener("input", calculate);
 
 function drawRoundedRect(ctx, x, y, width, height, radius) {
     ctx.beginPath();
@@ -326,17 +365,17 @@ function drawRoundedRect(ctx, x, y, width, height, radius) {
     ctx.closePath();
 }
 
-function captureImage() {
+function showAndSaveImage() {
     if (Number(cagesInput.value) <= 0 || cagesInput.value === "") {
         alert("أدخل عدد الأقفاص أولاً");
         return;
     }
 
-    calculate();
+    const finalPercentage = computePercentage();
 
     const scale = 3;
     const width = 380;
-    const height = 390;
+    const height = 435;
 
     const canvas = document.createElement("canvas");
     canvas.width = width * scale;
@@ -347,6 +386,11 @@ function captureImage() {
 
     ctx.fillStyle = "#111111";
     ctx.fillRect(0, 0, width, height);
+
+    drawRoundedRect(ctx, 8, 8, width - 16, height - 16, 18);
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "#3B3324";
+    ctx.stroke();
 
     ctx.textAlign = "center";
     ctx.fillStyle = "#C9A24D";
@@ -370,7 +414,7 @@ function captureImage() {
 
     ctx.fillStyle = "#E8D19A";
     ctx.font = "bold 54px Arial, sans-serif";
-    ctx.fillText(currentPercentage, width / 2, 215);
+    ctx.fillText(finalPercentage, width / 2, 215);
 
     ctx.beginPath();
     ctx.moveTo(25, 290);
@@ -380,38 +424,57 @@ function captureImage() {
     ctx.stroke();
 
     ctx.fillStyle = "#C9A24D";
-    ctx.font = "bold 16px Arial, sans-serif";
-    ctx.fillText("Amir Hassan", width / 2, 326);
+    ctx.font = "bold 17px Arial, sans-serif";
+    ctx.fillText("Amir Hassan", width / 2, 324);
 
     ctx.fillStyle = "#B7B0A0";
-    ctx.font = "14px Arial, sans-serif";
-    ctx.fillText("Programmer & Developer", width / 2, 352);
+    ctx.font = "13px Arial, sans-serif";
+    ctx.fillText("Programmer & Developer", width / 2, 348);
 
-    const imgData = canvas.toDataURL("image/png");
+    ctx.direction = "ltr";
+    ctx.fillStyle = "#E8D19A";
+    ctx.font = "bold 13px Arial, sans-serif";
+    ctx.fillText("+964 7512535942", width / 2, 378);
 
-    document.getElementById("resultImg").src = imgData;
-    document.getElementById("downloadLink").href = imgData;
-    document.getElementById("previewModal").style.display = "flex";
+    ctx.fillStyle = "#9E9685";
+    ctx.font = "bold 13px Arial, sans-serif";
+    ctx.fillText("+964 773405****", width / 2, 402);
 
-    const link = document.createElement("a");
-    link.download = "Amir-Hassan-Fertility.png";
-    link.href = imgData;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    canvas.toBlob(function(blob) {
+        if (!blob) return;
+
+        if (currentBlobUrl) {
+            URL.revokeObjectURL(currentBlobUrl);
+        }
+        currentBlobUrl = URL.createObjectURL(blob);
+
+        const resultImg = document.getElementById("resultImg");
+        const downloadLink = document.getElementById("downloadLink");
+
+        resultImg.src = currentBlobUrl;
+        downloadLink.href = currentBlobUrl;
+        previewModal.style.display = "flex";
+
+        try {
+            const link = document.createElement("a");
+            link.download = "Amir-Hassan-Fertility.png";
+            link.href = currentBlobUrl;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        } catch (err) {}
+    }, "image/png");
 }
 
 function closeModal() {
-    document.getElementById("previewModal").style.display = "none";
+    previewModal.style.display = "none";
 }
 
 function resetCalculator() {
     cagesInput.value = "";
     infertileInput.value = "";
-    calculate();
+    updateStatus();
 }
-
-calculate();
 </script>
 
 </body>

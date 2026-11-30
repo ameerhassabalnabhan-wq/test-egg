@@ -538,6 +538,16 @@ button:active {
     .profile-info h2 { font-size: 14px; }
     .cv-btn { padding: 8px 10px; font-size: 11px; }
 }
+    .delete-rev-btn {
+    background: transparent;
+    border: none;
+    color: #ef4444;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 0 4px;
+    margin-right: 6px;
+}
+
 </style>
 </head>
 <body oncontextmenu="return false;">
@@ -664,7 +674,7 @@ button:active {
     </div>
 </div>
 <script>
-const REVIEWS_API_URL = "https://script.google.com/macros/s/AKfycbymkD9opYBV2VxAiqqFm3V2Jtcl6g5bJ3oF1Ebgnn4fcR-BmnTb3AHKZ3aGAOBuMKtetQ/exec";
+const REVIEWS_API_URL = "https://script.google.com/macros/s/AKfycbxP0F3sc6BfOgTPA99u_nGN3fOpoYJikQtUrqshl2ro/dev";
 
 const translations = {
     ar: {
@@ -698,6 +708,7 @@ const translations = {
         modalClose: "إغلاق",
         alertEmpty: "أدخل عدد الأقفاص أولاً",
         alertRevEmpty: "يرجى كتابة تعليقك أولاً",
+        confirmDelete: "هل تريد حذف هذا التعليق؟",
         imgFertilityLabel: "نسبة الخصوبة"
     },
     ku: {
@@ -724,13 +735,14 @@ const translations = {
         captureBtn: "📊 پیشاندانی ڕێژە و پاشەکەوتکردنی وەک وێنە",
         resetBtn: "سڕینەوەی زانیارییەکان",
         helpTitle: "💡 سوودی ئەم خانەیە",
-        helpBody: "لێرەدا دەتوانیت <strong>ژمارەی وەجبە</strong> یان <strong>جۆری هێلکە</strong> یان <strong>بەرواری هەڵهێنان</strong> بنووسیت.<br><br>کاتێک ڕێژەکە وەک وێنە لە مۆبایلەکەتدا پاشەکەوت دەکەیت، ئەم ناوە لەسەر وێنەکە دەنووسرێت تاوەکو هەر پشکنینێک لەوی تر جیابکەیتەوە و تێکەڵ نەبن.",
+        helpBody: "لێرەدا دەتوانیت <strong>ژمارەی وەجبە</strong> یان <strong>جۆری هێلکە</strong> یان <strong>بەرواری هەڵهێنان</strong> بنووسیت.<br><br>کاتێک ڕێژەکە وەک وێنە لە مۆبایلەکەتدا پاشەکەوت دەکەیت, ئەم ناوە لەسەر وێنەکە دەنووسرێت تاوەکو هەر پشکنینێک لەوی تر جيابکەیتەوە و تێکەڵ نەبن.",
         helpClose: "تێگەیشتم، داخستن",
         previewHint: 'ڕاپۆرتە وێنەییەکە ئامادەیە — "داگرتن" دابگرە یان پەنجە لەسەر وێنەکە ڕابگرە بۆ پاشەکەوتکردن',
         downloadBtn: "⬇️ داگرتن",
         modalClose: "داخستن",
         alertEmpty: "سەرەتا ژمارەی قەفەسەکان بنووسە",
         alertRevEmpty: "تکایە سەرەتا پەیامەکەت بنووسە",
+        confirmDelete: "دەتەوێت ئەم پەیامە بسڕيتەوە؟",
         imgFertilityLabel: "ڕێژەی پیتاندن"
     },
     en: {
@@ -764,6 +776,7 @@ const translations = {
         modalClose: "Close",
         alertEmpty: "Please enter the number of cages first",
         alertRevEmpty: "Please write your feedback first",
+        confirmDelete: "Do you want to delete this review?",
         imgFertilityLabel: "Fertility Rate"
     }
 };
@@ -819,26 +832,65 @@ function setLanguage(lang) {
     updateStatus();
     langModal.style.display = "none";
 }
-
 function toggleReviewBox() {
     const box = document.getElementById("newReviewBox");
     box.style.display = box.style.display === "block" ? "none" : "block";
 }
 
-function renderReviewCard(name, text) {
+function getMyReviewIds() {
+    try {
+        return JSON.parse(localStorage.getItem("my_review_ids") || "[]");
+    } catch (e) {
+        return new Array();
+    }
+}
+
+function saveMyReviewId(id) {
+    const ids = getMyReviewIds();
+    ids.push(String(id));
+    localStorage.setItem("my_review_ids", JSON.stringify(ids));
+}
+
+function renderReviewCard(name, text, id = "") {
     const list = document.getElementById("reviewsList");
     const card = document.createElement("div");
     card.className = "review-card";
+    if (id) card.dataset.revId = id;
+
     const safeName = String(name || "زائر كريم").replace(/</g, "&lt;");
     const safeText = String(text || "").replace(/</g, "&lt;");
+    const isMine = id && getMyReviewIds().includes(String(id));
+
+    const delBtnHtml = isMine
+        ? `<button type="button" class="delete-rev-btn" onclick="deleteMyReview('${id}', this)" title="حذف">🗑️</button>`
+        : "";
+
     card.innerHTML = `
         <div class="review-top">
             <span class="review-author">${safeName}</span>
-            <span class="review-stars">★★★★★</span>
+            <div>
+                <span class="review-stars">★★★★★</span>
+                ${delBtnHtml}
+            </div>
         </div>
         <p class="review-text">"${safeText}"</p>
     `;
     list.prepend(card);
+}
+
+function deleteMyReview(id, btnEl) {
+    const t = translations[currentLang];
+    if (!confirm(t.confirmDelete)) return;
+
+    const card = btnEl.closest(".review-card");
+    if (card) card.remove();
+
+    fetch(REVIEWS_API_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "delete", id: id })
+    }).catch(() => {});
 }
 
 function loadSavedReviews() {
@@ -848,7 +900,7 @@ function loadSavedReviews() {
             if (Array.isArray(data)) {
                 data.slice().reverse().forEach(item => {
                     if (item.text) {
-                        renderReviewCard(item.name, item.text);
+                        renderReviewCard(item.name, item.text, item.id);
                     }
                 });
             }
@@ -870,16 +922,19 @@ function submitNewReview() {
         return;
     }
 
+    const newId = "rev_" + Date.now();
+    saveMyReviewId(newId);
+
     submitBtn.disabled = true;
     submitBtn.textContent = "⏳...";
 
-    renderReviewCard(nameVal, msgVal);
+    renderReviewCard(nameVal, msgVal, newId);
 
     fetch(REVIEWS_API_URL, {
         method: "POST",
         mode: "no-cors",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: nameVal, text: msgVal })
+        body: JSON.stringify({ action: "add", name: nameVal, text: msgVal, id: newId })
     }).finally(() => {
         nameInput.value = "";
         msgInput.value = "";

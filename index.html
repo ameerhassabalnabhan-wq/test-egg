@@ -9,8 +9,6 @@
 * {
     box-sizing: border-box;
     -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
     user-select: none;
     -webkit-touch-callout: none;
 }
@@ -36,40 +34,6 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    transition: filter 0.15s ease;
-}
-
-/* طبقة الحماية ضد السكرين شوت */
-body.privacy-blur {
-    filter: blur(25px) brightness(0.1);
-}
-
-#antiScreenshotShield {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: #000000;
-    color: #C9A24D;
-    z-index: 99999;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    font-size: 18px;
-    font-weight: bold;
-    padding: 20px;
-}
-
-@media print {
-    body * {
-        display: none !important;
-    }
-    body::after {
-        content: "غير مسموح بطباعة أو تصوير هذه الصفحة";
-        display: block;
-        text-align: center;
-        font-size: 24px;
-        margin-top: 100px;
-    }
 }
 
 .container {
@@ -123,25 +87,27 @@ input:focus {
     border-color: #2a8056;
 }
 
-.result {
-    margin-top: 25px;
-    background: #1b6042;
-    color: white;
-    padding: 25px 15px;
-    border-radius: 18px;
+/* صندوق الحالة المخفي بدل إظهار النسبة مباشرة */
+.status-box {
+    margin-top: 22px;
+    background: #141414;
+    border: 1px dashed #C9A24D;
+    color: #E8D19A;
+    padding: 18px 15px;
+    border-radius: 16px;
     text-align: center;
 }
 
-.result h3 {
+.status-box h3 {
     margin: 0;
-    font-size: 15px;
-    font-weight: normal;
-    opacity: 0.9;
+    font-size: 14px;
+    color: #bea200;
 }
 
-.result h2 {
-    font-size: 48px;
-    margin: 15px 0 0;
+.status-box p {
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: #cbd5e1;
 }
 
 .buttons {
@@ -153,7 +119,7 @@ input:focus {
 
 button {
     border: none;
-    padding: 15px;
+    padding: 16px;
     font-size: 16px;
     border-radius: 12px;
     cursor: pointer;
@@ -174,12 +140,12 @@ button:active {
     transform: scale(0.98);
 }
 
-/* نافذة معاينة وحفظ الصورة */
+/* نافذة عرض وحفظ الصورة */
 #previewModal {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.94);
+    background: rgba(0, 0, 0, 0.95);
     z-index: 9999;
     justify-content: center;
     align-items: center;
@@ -232,27 +198,13 @@ button:active {
 }
 
 @media (max-width: 380px) {
-    body {
-        padding: 12px;
-    }
-
-    .container {
-        padding: 18px;
-    }
-
-    .result h2 {
-        font-size: 40px;
-    }
+    body { padding: 12px; }
+    .container { padding: 18px; }
 }
 </style>
 </head>
 
 <body oncontextmenu="return false;">
-
-<!-- شاشة حماية سوداء عند محاولة السكرين شوت -->
-<div id="antiScreenshotShield">
-    🔒 المحتوى محمي — يُرجى استخدام زر "التقاط صورة النسبة" فقط
-</div>
 
 <div class="container">
 
@@ -263,34 +215,22 @@ button:active {
 
     <div class="input-group">
         <label>عدد الأقفاص المفحوصة</label>
-        <input
-            type="number"
-            id="cages"
-            min="0"
-            inputmode="numeric"
-            placeholder="عدد الأقفاص"
-        >
+        <input type="number" id="cages" min="0" inputmode="numeric" placeholder="أدخل عدد الأقفاص">
     </div>
 
     <div class="input-group">
         <label>عدد البيض غير المخصب</label>
-        <input
-            type="number"
-            id="infertile"
-            min="0"
-            inputmode="numeric"
-            placeholder="عدد البيض غير المخصب"
-        >
+        <input type="number" id="infertile" min="0" inputmode="numeric" placeholder="أدخل عدد البيض غير المخصب">
     </div>
 
-    <div class="result">
-        <h3>نسبة الخصوبة</h3>
-        <h2 id="percentage">0.00%</h2>
+    <div class="status-box" id="statusBox">
+        <h3>🔒 النسبة مخفية للحماية</h3>
+        <p id="statusText">أدخل البيانات ثم اضغط على الزر أدناه لعرض وحفظ صورة النسبة</p>
     </div>
 
     <div class="buttons">
-        <button class="capture" onclick="captureImage()">
-            📸 التقاط صورة النسبة
+        <button class="capture" onclick="showAndSaveImage()">
+            📊 عرض النسبة وحفظها كصورة
         </button>
 
         <button class="reset" onclick="resetCalculator()">
@@ -303,7 +243,7 @@ button:active {
 <!-- نافذة عرض وحفظ الصورة -->
 <div id="previewModal">
     <img id="resultImg" src="" alt="Fertility Report">
-    <p>اضغط على "تنزيل" أو اضغط مطولاً على الصورة لحفظها في الاستوديو</p>
+    <p>تم تجهيز وحفظ التقرير المصور — اضغط "تنزيل" أو اضغط مطولاً على الصورة للحفظ</p>
     <div class="modal-buttons">
         <a id="downloadLink" class="download-btn" href="#" download="Amir-Hassan-Fertility.png">⬇️ تنزيل</a>
         <button class="close-btn" onclick="closeModal()">إغلاق</button>
@@ -313,14 +253,27 @@ button:active {
 <script>
 const cagesInput = document.getElementById("cages");
 const infertileInput = document.getElementById("infertile");
-const shield = document.getElementById("antiScreenshotShield");
+const statusText = document.getElementById("statusText");
 const previewModal = document.getElementById("previewModal");
 
-let currentPercentage = "0.00%";
-let isDownloading = false;
 let currentBlobUrl = null;
 
-function calculate() {
+// تحديث رسالة الجاهزية فقط دون كشف الرقم على الصفحة
+function updateStatus() {
+    const cages = Number(cagesInput.value) || 0;
+    if (cages > 0) {
+        statusText.textContent = "✅ البيانات جاهزة — اضغط على الزر لعرض وحفظ الصورة";
+        statusText.style.color = "#4ade80";
+    } else {
+        statusText.textContent = "أدخل البيانات ثم اضغط على الزر أدناه لعرض وحفظ صورة النسبة";
+        statusText.style.color = "#cbd5e1";
+    }
+}
+
+cagesInput.addEventListener("input", updateStatus);
+infertileInput.addEventListener("input", updateStatus);
+
+function computePercentage() {
     const cages = Number(cagesInput.value) || 0;
     const infertile = Number(infertileInput.value) || 0;
 
@@ -330,19 +283,12 @@ function calculate() {
     const fertileEggs = totalEggs - totalInfertile;
 
     let percentage = 0;
-
     if (totalEggs > 0 && fertileEggs >= 0) {
         percentage = (fertileEggs / totalEggs) * 100;
     }
-
-    currentPercentage = percentage.toFixed(2) + "%";
-    document.getElementById("percentage").textContent = currentPercentage;
+    return percentage.toFixed(2) + "%";
 }
 
-cagesInput.addEventListener("input", calculate);
-infertileInput.addEventListener("input", calculate);
-
-// دالة رسم المستطيل ذو الزوايا الدائرية
 function drawRoundedRect(ctx, x, y, width, height, radius) {
     ctx.beginPath();
     ctx.moveTo(x + radius, y);
@@ -357,14 +303,13 @@ function drawRoundedRect(ctx, x, y, width, height, radius) {
     ctx.closePath();
 }
 
-function captureImage() {
+function showAndSaveImage() {
     if (Number(cagesInput.value) <= 0 || cagesInput.value === "") {
         alert("أدخل عدد الأقفاص أولاً");
         return;
     }
 
-    calculate();
-    isDownloading = true;
+    const finalPercentage = computePercentage();
 
     const scale = 3;
     const width = 380;
@@ -381,7 +326,7 @@ function captureImage() {
     ctx.fillStyle = "#111111";
     ctx.fillRect(0, 0, width, height);
 
-    // إطار ذهبي خارجي خفيف
+    // إطار ذهبي خارجي
     drawRoundedRect(ctx, 8, 8, width - 16, height - 16, 18);
     ctx.lineWidth = 1.5;
     ctx.strokeStyle = "#3B3324";
@@ -405,17 +350,15 @@ function captureImage() {
     ctx.strokeStyle = "#3B3324";
     ctx.stroke();
 
-    // نص "نسبة الخصوبة"
     ctx.fillStyle = "#C9A24D";
     ctx.font = "bold 16px Arial, sans-serif";
     ctx.fillText("نسبة الخصوبة", width / 2, 138);
 
-    // الرقم الكبير للنسبة
     ctx.fillStyle = "#E8D19A";
     ctx.font = "bold 54px Arial, sans-serif";
-    ctx.fillText(currentPercentage, width / 2, 215);
+    ctx.fillText(finalPercentage, width / 2, 215);
 
-    // 4. الخط الفاصل والتذييل
+    // 4. الخط الفاصل والتذييل (الاسم والأرقام)
     ctx.beginPath();
     ctx.moveTo(25, 290);
     ctx.lineTo(width - 25, 290);
@@ -423,7 +366,6 @@ function captureImage() {
     ctx.lineWidth = 1;
     ctx.stroke();
 
-    // الاسم والصفة
     ctx.fillStyle = "#C9A24D";
     ctx.font = "bold 17px Arial, sans-serif";
     ctx.fillText("Amir Hassan", width / 2, 324);
@@ -432,7 +374,6 @@ function captureImage() {
     ctx.font = "13px Arial, sans-serif";
     ctx.fillText("Programmer & Developer", width / 2, 348);
 
-    // الأرقام (الأول ظاهر والثاني مشفر)
     ctx.direction = "ltr";
     ctx.fillStyle = "#E8D19A";
     ctx.font = "bold 13px Arial, sans-serif";
@@ -442,12 +383,9 @@ function captureImage() {
     ctx.font = "bold 13px Arial, sans-serif";
     ctx.fillText("+964 773405****", width / 2, 402);
 
-    // استخدام toBlob السريع والمضمون لجميع المتصفحات والهواتف
+    // تحويل الرسم إلى صورة وعرضها وتنزيلها فوراً
     canvas.toBlob(function(blob) {
-        if (!blob) {
-            isDownloading = false;
-            return;
-        }
+        if (!blob) return;
 
         if (currentBlobUrl) {
             URL.revokeObjectURL(currentBlobUrl);
@@ -461,7 +399,7 @@ function captureImage() {
         downloadLink.href = currentBlobUrl;
         previewModal.style.display = "flex";
 
-        // التنزيل التلقائي الآمن
+        // تنزيل تلقائي للصورة
         try {
             const link = document.createElement("a");
             link.download = "Amir-Hassan-Fertility.png";
@@ -470,10 +408,6 @@ function captureImage() {
             link.click();
             document.body.removeChild(link);
         } catch (err) {}
-
-        setTimeout(() => {
-            isDownloading = false;
-        }, 1200);
     }, "image/png");
 }
 
@@ -484,64 +418,8 @@ function closeModal() {
 function resetCalculator() {
     cagesInput.value = "";
     infertileInput.value = "";
-    calculate();
+    updateStatus();
 }
-
-// ==================== نظام الحماية ضد السكرين شوت ====================
-function activateShield(durationMs = 2000) {
-    if (isDownloading) return;
-    shield.style.display = "flex";
-    document.body.classList.add("privacy-blur");
-    setTimeout(() => {
-        shield.style.display = "none";
-        document.body.classList.remove("privacy-blur");
-    }, durationMs);
-}
-
-document.addEventListener("keydown", function(e) {
-    if (
-        e.key === "PrintScreen" ||
-        e.key === "F12" ||
-        (e.ctrlKey && ["s", "S", "p", "P", "u", "U", "c", "C"].includes(e.key)) ||
-        (e.metaKey && e.shiftKey && ["3", "4", "5", "s", "S"].includes(e.key))
-    ) {
-        e.preventDefault();
-        if (navigator.clipboard) {
-            navigator.clipboard.writeText("").catch(() => {});
-        }
-        activateShield(2500);
-    }
-});
-
-document.addEventListener("visibilitychange", function() {
-    if (isDownloading) return;
-    if (document.hidden) {
-        shield.style.display = "flex";
-        document.body.classList.add("privacy-blur");
-    } else {
-        setTimeout(() => {
-            shield.style.display = "none";
-            document.body.classList.remove("privacy-blur");
-        }, 500);
-    }
-});
-
-window.addEventListener("blur", function() {
-    if (isDownloading || previewModal.style.display === "flex") return;
-    if (document.activeElement !== cagesInput && document.activeElement !== infertileInput) {
-        shield.style.display = "flex";
-        document.body.classList.add("privacy-blur");
-    }
-});
-
-window.addEventListener("focus", function() {
-    setTimeout(() => {
-        shield.style.display = "none";
-        document.body.classList.remove("privacy-blur");
-    }, 400);
-});
-
-calculate();
 </script>
 
 </body>

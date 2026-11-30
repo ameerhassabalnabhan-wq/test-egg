@@ -568,7 +568,7 @@ button:active {
                 <span>Programmer & Developer</span>
             </div>
         </div>
-        <a href="https://github.io" target="_blank" rel="noopener noreferrer" class="cv-btn" id="txtCvBtn">
+        <a href="https://ameerhassabalnabhan-wq.github.io/Amir.cv/" target="_blank" rel="noopener noreferrer" class="cv-btn" id="txtCvBtn">
             📄 السيرة الذاتية
         </a>
     </div>
@@ -664,6 +664,8 @@ button:active {
     </div>
 </div>
 <script>
+const REVIEWS_API_URL = "https://google.com";
+
 const translations = {
     ar: {
         dir: "rtl",
@@ -823,32 +825,70 @@ function toggleReviewBox() {
     box.style.display = box.style.display === "block" ? "none" : "block";
 }
 
+function renderReviewCard(name, text) {
+    const list = document.getElementById("reviewsList");
+    const card = document.createElement("div");
+    card.className = "review-card";
+    const safeName = String(name || "زائر كريم").replace(/</g, "&lt;");
+    const safeText = String(text || "").replace(/</g, "&lt;");
+    card.innerHTML = `
+        <div class="review-top">
+            <span class="review-author">${safeName}</span>
+            <span class="review-stars">★★★★★</span>
+        </div>
+        <p class="review-text">"${safeText}"</p>
+    `;
+    list.prepend(card);
+}
+
+function loadSavedReviews() {
+    fetch(REVIEWS_API_URL)
+        .then(res => res.json())
+        .then(data => {
+            if (Array.isArray(data)) {
+                data.slice().reverse().forEach(item => {
+                    if (item.text) {
+                        renderReviewCard(item.name, item.text);
+                    }
+                });
+            }
+        })
+        .catch(() => {});
+}
+
 function submitNewReview() {
     const t = translations[currentLang];
-    const nameVal = document.getElementById("revNameInput").value.trim() || "زائر كريم";
-    const msgVal = document.getElementById("revMsgInput").value.trim();
+    const nameInput = document.getElementById("revNameInput");
+    const msgInput = document.getElementById("revMsgInput");
+    const submitBtn = document.getElementById("btnSubmitRev");
+
+    const nameVal = nameInput.value.trim() || "زائر كريم";
+    const msgVal = msgInput.value.trim();
 
     if (!msgVal) {
         alert(t.alertRevEmpty);
         return;
     }
 
-    const list = document.getElementById("reviewsList");
-    const card = document.createElement("div");
-    card.className = "review-card";
-    card.innerHTML = `
-        <div class="review-top">
-            <span class="review-author">${nameVal.replace(/</g, "&lt;")}</span>
-            <span class="review-stars">★★★★★</span>
-        </div>
-        <p class="review-text">"${msgVal.replace(/</g, "&lt;")}"</p>
-    `;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "⏳...";
 
-    list.prepend(card);
-    document.getElementById("revNameInput").value = "";
-    document.getElementById("revMsgInput").value = "";
-    document.getElementById("newReviewBox").style.display = "none";
+    renderReviewCard(nameVal, msgVal);
+
+    fetch(REVIEWS_API_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: nameVal, text: msgVal })
+    }).finally(() => {
+        nameInput.value = "";
+        msgInput.value = "";
+        document.getElementById("newReviewBox").style.display = "none";
+        submitBtn.disabled = false;
+        submitBtn.textContent = t.submitRev;
+    });
 }
+
 function openHelpModal() {
     helpModal.style.display = "flex";
 }
@@ -1032,7 +1072,10 @@ function resetCalculator() {
     infertileInput.value = "";
     updateStatus();
 }
+
+loadSavedReviews();
 </script>
 
 </body>
 </html>
+

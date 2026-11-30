@@ -36,7 +36,6 @@ body {
     align-items: center;
 }
 
-/* شاشة اختيار اللغة عند الفتح */
 #langModal {
     display: flex;
     position: fixed;
@@ -106,7 +105,6 @@ body {
     box-shadow: 0 8px 30px rgba(0,0,0,0.3);
 }
 
-/* شريط تبديل اللغة العلوي */
 .top-lang-bar {
     display: flex;
     justify-content: flex-end;
@@ -124,7 +122,6 @@ body {
     cursor: pointer;
 }
 
-/* بطاقة السيرة الذاتية مع الصورة المصغرة */
 .profile-card {
     background: linear-gradient(145deg, #161616, #0d0d0d);
     border: 1px solid #C9A24D;
@@ -192,7 +189,6 @@ body {
     transform: scale(0.96);
     background: #b58e3b;
 }
-
 .header {
     text-align: center;
     margin-bottom: 20px;
@@ -438,9 +434,8 @@ button:active {
 }
 </style>
 </head>
-    <body oncontextmenu="return false;">
+<body oncontextmenu="return false;">
 
-<!-- شاشة اختيار اللغة عند فتح الموقع -->
 <div id="langModal">
     <div class="lang-box">
         <h2>🌐 اختر اللغة / زمان هەڵبژێرە / Select Language</h2>
@@ -455,12 +450,10 @@ button:active {
 
 <div class="container">
 
-    <!-- زر تغيير اللغة في أي وقت -->
     <div class="top-lang-bar">
         <button type="button" class="switch-lang-btn" onclick="openLangModal()" id="btnSwitchLang">🌐 اللغة (عربي)</button>
     </div>
 
-    <!-- بطاقة التعريف مع صورتك الشخصية ورابط السيرة الذاتية -->
     <div class="profile-card">
         <div class="profile-right">
             <img src="https://github.io" alt="Amir Hassan" class="avatar-img" onerror="this.style.display='none'">
@@ -503,18 +496,17 @@ button:active {
     </div>
 
     <div class="buttons">
-        <button class="action-btn capture" onclick="showAndSaveImage()" id="btnCapture">
+        <button type="button" class="action-btn capture" onclick="showAndSaveImage()" id="btnCapture">
             📊 عرض النسبة وحفظها كصورة
         </button>
 
-        <button class="action-btn reset" onclick="resetCalculator()" id="btnReset">
+        <button type="button" class="action-btn reset" onclick="resetCalculator()" id="btnReset">
             مسح البيانات
         </button>
     </div>
 
 </div>
 
-<!-- نافذة التعليمات -->
 <div id="helpModal" onclick="closeHelpModal()">
     <div class="help-card" onclick="event.stopPropagation()">
         <h4 id="txtHelpTitle">💡 فائدة هذه الخانة</h4>
@@ -526,16 +518,14 @@ button:active {
     </div>
 </div>
 
-<!-- نافذة عرض وحفظ الصورة -->
 <div id="previewModal">
     <img id="resultImg" src="" alt="Fertility Report">
     <p id="txtPreviewHint">تم تجهيز وحفظ التقرير المصور — اضغط "تنزيل" أو اضغط مطولاً على الصورة للحفظ</p>
     <div class="modal-buttons">
         <a id="downloadLink" class="download-btn" href="#" download="Amir-Hassan-Fertility.png">⬇️ تنزيل</a>
-        <button class="close-btn" onclick="closeModal()" id="btnModalClose">إغلاق</button>
+        <button type="button" class="close-btn" onclick="closeModal()" id="btnModalClose">إغلاق</button>
     </div>
 </div>
-
 <script>
 const translations = {
     ar: {
@@ -652,168 +642,206 @@ function setLanguage(lang) {
     document.getElementById("btnHelpChar").textContent = t.helpChar;
     document.getElementById("lblCages").textContent = t.cagesLabel;
     cagesInput.placeholder = t.cagesPlaceholder;
-document.getElementById("lblInfertile").textContent = t.infertileLabel;
-infertileInput.placeholder = t.infertilePlaceholder;
-document.getElementById("txtStatusTitle").textContent = t.statusTitle;
-document.getElementById("btnCapture").textContent = t.captureBtn;
-document.getElementById("btnReset").textContent = t.resetBtn;
-document.getElementById("txtHelpTitle").textContent = t.helpTitle;
-document.getElementById("txtHelpBody").innerHTML = t.helpBody;
-document.getElementById("btnHelpClose").textContent = t.helpClose;
-document.getElementById("txtPreviewHint").textContent = t.previewHint;
-document.getElementById("downloadLink").textContent = t.downloadBtn;
-document.getElementById("btnModalClose").textContent = t.modalClose;
-updateStatus();
-langModal.style.display = "none";
-}
-function openHelpModal() {
-helpModal.style.display = "flex";
-}
-function closeHelpModal() {
-helpModal.style.display = "none";
-}
-function updateStatus() {
-const t = translations[currentLang];
-const cages = Number(cagesInput.value) || 0;
-if (cages > 0) {
-statusText.textContent = t.statusReady;
-statusText.style.color = "#4ade80";
-} else {
-statusText.textContent = t.statusEmpty;
-statusText.style.color = "#cbd5e1";
-}
-}
-cagesInput.addEventListener("input", updateStatus);
-infertileInput.addEventListener("input", updateStatus);
-function computePercentage() {
-const cages = Number(cagesInput.value) || 0;
-const infertile = Number(infertileInput.value) || 0;
-const totalEggs = cages * 150;
-const extraEggs = cages * 8;
-const totalInfertile = infertile + extraEggs;
-const fertileEggs = totalEggs - totalInfertile;
-let percentage = 0;
-if (totalEggs > 0 && fertileEggs >= 0) {
-percentage = (fertileEggs / totalEggs) * 100;
-}
-return percentage.toFixed(2) + "%";
-}
-function drawRoundedRect(ctx, x, y, width, height, radius) {
-ctx.beginPath();
-ctx.moveTo(x + radius, y);
-ctx.lineTo(x + width - radius, y);
-ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
-ctx.lineTo(x + width, y + height - radius);
-ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
-ctx.lineTo(x + radius, y + height);
-ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
-ctx.lineTo(x, y + radius);
-ctx.quadraticCurveTo(x, y, x + radius, y);
-ctx.closePath();
-}
-function showAndSaveImage() {
-const t = translations[currentLang];
-if (Number(cagesInput.value) <= 0 || cagesInput.value === "") {
-alert(t.alertEmpty);
-return;
-}
-const finalPercentage = computePercentage();
-const batchText = batchInput.value.trim();
-const hasBatch = batchText.length > 0;
-const scale = 3;
-const width = 380;
-const extraOffset = hasBatch ? 42 : 0;
-const height = 435 + extraOffset;
-const canvas = document.createElement("canvas");
-canvas.width = width * scale;
-canvas.height = height * scale;
-const ctx = canvas.getContext("2d");
-ctx.scale(scale, scale);
-ctx.fillStyle = "#111111";
-ctx.fillRect(0, 0, width, height);
-drawRoundedRect(ctx, 8, 8, width - 16, height - 16, 18);
-ctx.lineWidth = 1.5;
-ctx.strokeStyle = "#3B3324";
-ctx.stroke();
-ctx.textAlign = "center";
-ctx.fillStyle = "#C9A24D";
-ctx.font = "bold 23px Arial, sans-serif";
-ctx.fillText("🥚 Hatchery Report", width / 2, 52);
-ctx.fillStyle = "#8F7134";
-ctx.font = "bold 12px Arial, sans-serif";
-ctx.fillText("FERTILITY RESULT", width / 2, 74);
-if (hasBatch) {
-drawRoundedRect(ctx, 40, 88, width - 80, 32, 8);
-ctx.fillStyle = "#241E12";
-ctx.fill();
-ctx.lineWidth = 1;
-ctx.strokeStyle = "#C9A24D";
-ctx.stroke();
-ctx.fillStyle = "#E8D19A";
-ctx.font = "bold 14px Arial, sans-serif";
-ctx.fillText(batchText, width / 2, 109);
-}
-const boxY = 98 + extraOffset;
-drawRoundedRect(ctx, 25, boxY, width - 50, 165, 15);
-ctx.fillStyle = "#1C1C1C";
-ctx.fill();
-ctx.lineWidth = 1.5;
-ctx.strokeStyle = "#3B3324";
-ctx.stroke();
-ctx.fillStyle = "#C9A24D";
-ctx.font = "bold 16px Arial, sans-serif";
-ctx.fillText(t.imgFertilityLabel, width / 2, boxY + 40);
-ctx.fillStyle = "#E8D19A";
-ctx.font = "bold 54px Arial, sans-serif";
-ctx.fillText(finalPercentage, width / 2, boxY + 117);
-const footerY = 290 + extraOffset;
-ctx.beginPath();
-ctx.moveTo(25, footerY);
-ctx.lineTo(width - 25, footerY);
-ctx.strokeStyle = "#3B3324";
-ctx.lineWidth = 1;
-ctx.stroke();
-ctx.fillStyle = "#C9A24D";
-ctx.font = "bold 17px Arial, sans-serif";
-ctx.fillText("Amir Hassan", width / 2, footerY + 34);
-ctx.fillStyle = "#B7B0A0";
-ctx.font = "13px Arial, sans-serif";
-ctx.fillText("Programmer & Developer", width / 2, footerY + 58);
-ctx.direction = "ltr";
-ctx.fillStyle = "#E8D19A";
-ctx.font = "bold 13px Arial, sans-serif";
-ctx.fillText("+964 7512535942", width / 2, footerY + 88);
-ctx.fillStyle = "#9E9685";
-ctx.font = "bold 13px Arial, sans-serif";
-ctx.fillText("+964 773405****", width / 2, footerY + 112);
-canvas.toBlob(function(blob) {
-if (!blob) return;
-if (currentBlobUrl) {
-URL.revokeObjectURL(currentBlobUrl);
-}
-currentBlobUrl = URL.createObjectURL(blob);
-const resultImg = document.getElementById("resultImg");
-const downloadLink = document.getElementById("downloadLink");
-resultImg.src = currentBlobUrl;
-downloadLink.href = currentBlobUrl;
-previewModal.style.display = "flex";
-try {
-const link = document.createElement("a");
-link.download = hasBatch ? Fertility-${batchText}.png : "Amir-Hassan-Fertility.png";
-link.href = currentBlobUrl;
-document.body.appendChild(link);
-link.click();
-document.body.removeChild(link);
-} catch (err) {}
-}, "image/png");
-}
-function closeModal() {
-previewModal.style.display = "none";
-}
-function resetCalculator() {
-batchInput.value = "";
-cagesInput.value = "";
-infertileInput.value = "";
-updateStatus();
+    document.getElementById("lblInfertile").textContent = t.infertileLabel;
+    infertileInput.placeholder = t.infertilePlaceholder;
+    document.getElementById("txtStatusTitle").textContent = t.statusTitle;
+    document.getElementById("btnCapture").textContent = t.captureBtn;
+    document.getElementById("btnReset").textContent = t.resetBtn;
+    document.getElementById("txtHelpTitle").textContent = t.helpTitle;
+    document.getElementById("txtHelpBody").innerHTML = t.helpBody;
+    document.getElementById("btnHelpClose").textContent = t.helpClose;
+    document.getElementById("txtPreviewHint").textContent = t.previewHint;
+    document.getElementById("downloadLink").textContent = t.downloadBtn;
+    document.getElementById("btnModalClose").textContent = t.modalClose;
+
+    updateStatus();
+    langModal.style.display = "none";
 }
 
+function openHelpModal() {
+    helpModal.style.display = "flex";
+}
+
+function closeHelpModal() {
+    helpModal.style.display = "none";
+}
+
+function updateStatus() {
+    const t = translations[currentLang];
+    const cages = Number(cagesInput.value) || 0;
+    if (cages > 0) {
+        statusText.textContent = t.statusReady;
+        statusText.style.color = "#4ade80";
+    } else {
+        statusText.textContent = t.statusEmpty;
+        statusText.style.color = "#cbd5e1";
+    }
+}
+
+cagesInput.addEventListener("input", updateStatus);
+infertileInput.addEventListener("input", updateStatus);
+
+function computePercentage() {
+    const cages = Number(cagesInput.value) || 0;
+    const infertile = Number(infertileInput.value) || 0;
+
+    const totalEggs = cages * 150;
+    const extraEggs = cages * 8;
+    const totalInfertile = infertile + extraEggs;
+    const fertileEggs = totalEggs - totalInfertile;
+
+    let percentage = 0;
+    if (totalEggs > 0 && fertileEggs >= 0) {
+        percentage = (fertileEggs / totalEggs) * 100;
+    }
+    return percentage.toFixed(2) + "%";
+}
+
+function drawRoundedRect(ctx, x, y, width, height, radius) {
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.lineTo(x + width - radius, y);
+    ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+    ctx.lineTo(x + width, y + height - radius);
+    ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+    ctx.lineTo(x + radius, y + height);
+    ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+    ctx.lineTo(x, y + radius);
+    ctx.quadraticCurveTo(x, y, x + radius, y);
+    ctx.closePath();
+}
+
+function showAndSaveImage() {
+    const t = translations[currentLang];
+    if (Number(cagesInput.value) <= 0 || cagesInput.value === "") {
+        alert(t.alertEmpty);
+        return;
+    }
+
+    const finalPercentage = computePercentage();
+    const batchText = batchInput.value.trim();
+    const hasBatch = batchText.length > 0;
+
+    const scale = 3;
+    const width = 380;
+    const extraOffset = hasBatch ? 42 : 0;
+    const height = 435 + extraOffset;
+
+    const canvas = document.createElement("canvas");
+    canvas.width = width * scale;
+    canvas.height = height * scale;
+
+    const ctx = canvas.getContext("2d");
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = "#111111";
+    ctx.fillRect(0, 0, width, height);
+
+    drawRoundedRect(ctx, 8, 8, width - 16, height - 16, 18);
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "#3B3324";
+    ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#C9A24D";
+    ctx.font = "bold 23px Arial, sans-serif";
+    ctx.fillText("🥚 Hatchery Report", width / 2, 52);
+
+    ctx.fillStyle = "#8F7134";
+    ctx.font = "bold 12px Arial, sans-serif";
+    ctx.fillText("FERTILITY RESULT", width / 2, 74);
+
+    if (hasBatch) {
+        drawRoundedRect(ctx, 40, 88, width - 80, 32, 8);
+        ctx.fillStyle = "#241E12";
+        ctx.fill();
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = "#C9A24D";
+        ctx.stroke();
+
+        ctx.fillStyle = "#E8D19A";
+        ctx.font = "bold 14px Arial, sans-serif";
+        ctx.fillText(batchText, width / 2, 109);
+    }
+
+    const boxY = 98 + extraOffset;
+    drawRoundedRect(ctx, 25, boxY, width - 50, 165, 15);
+    ctx.fillStyle = "#1C1C1C";
+    ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "#3B3324";
+    ctx.stroke();
+
+    ctx.fillStyle = "#C9A24D";
+    ctx.font = "bold 16px Arial, sans-serif";
+    ctx.fillText(t.imgFertilityLabel, width / 2, boxY + 40);
+
+    ctx.fillStyle = "#E8D19A";
+    ctx.font = "bold 54px Arial, sans-serif";
+    ctx.fillText(finalPercentage, width / 2, boxY + 117);
+
+    const footerY = 290 + extraOffset;
+    ctx.beginPath();
+    ctx.moveTo(25, footerY);
+    ctx.lineTo(width - 25, footerY);
+    ctx.strokeStyle = "#3B3324";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.fillStyle = "#C9A24D";
+    ctx.font = "bold 17px Arial, sans-serif";
+    ctx.fillText("Amir Hassan", width / 2, footerY + 34);
+
+    ctx.fillStyle = "#B7B0A0";
+    ctx.font = "13px Arial, sans-serif";
+    ctx.fillText("Programmer & Developer", width / 2, footerY + 58);
+
+    ctx.direction = "ltr";
+    ctx.fillStyle = "#E8D19A";
+    ctx.font = "bold 13px Arial, sans-serif";
+    ctx.fillText("+964 7512535942", width / 2, footerY + 88);
+
+    ctx.fillStyle = "#9E9685";
+    ctx.font = "bold 13px Arial, sans-serif";
+    ctx.fillText("+964 773405****", width / 2, footerY + 112);
+
+    canvas.toBlob(function(blob) {
+        if (!blob) return;
+
+        if (currentBlobUrl) {
+            URL.revokeObjectURL(currentBlobUrl);
+        }
+        currentBlobUrl = URL.createObjectURL(blob);
+
+        const resultImg = document.getElementById("resultImg");
+        const downloadLink = document.getElementById("downloadLink");
+
+        resultImg.src = currentBlobUrl;
+        downloadLink.href = currentBlobUrl;
+        previewModal.style.display = "flex";
+
+        try {
+            const link = document.createElement("a");
+            link.download = hasBatch ? `Fertility-${batchText}.png` : "Amir-Hassan-Fertility.png";
+            link.href = currentBlobUrl;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        } catch (err) {}
+    }, "image/png");
+}
+
+function closeModal() {
+    previewModal.style.display = "none";
+}
+
+function resetCalculator() {
+    batchInput.value = "";
+    cagesInput.value = "";
+    infertileInput.value = "";
+    updateStatus();
+}
+</script>
+
+</body>
+</html>

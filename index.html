@@ -36,6 +36,7 @@ body {
     align-items: center;
 }
 
+/* شاشة اختيار اللغة عند الفتح */
 #langModal {
     display: flex;
     position: fixed;
@@ -63,7 +64,6 @@ body {
     color: #facc15;
     font-size: 20px;
 }
-
 .lang-box p {
     margin: 0 0 22px;
     color: #cbd5e1;
@@ -127,7 +127,7 @@ body {
     border: 1px solid #C9A24D;
     border-radius: 16px;
     padding: 12px 14px;
-    margin-bottom: 22px;
+    margin-bottom: 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -189,14 +189,121 @@ body {
     transform: scale(0.96);
     background: #b58e3b;
 }
+/* قسم التعليقات بعد السيرة الذاتية مباشرة */
+.reviews-section {
+    margin-top: 0;
+    margin-bottom: 20px;
+    padding: 12px;
+    background: #0d0d0d;
+    border: 1px solid #2e291e;
+    border-radius: 16px;
+}
+
+.reviews-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.reviews-header h4 {
+    margin: 0;
+    color: #facc15;
+    font-size: 13px;
+}
+
+.add-review-btn {
+    background: #1a1a1a;
+    color: #E8D19A;
+    border: 1px solid #C9A24D;
+    padding: 4px 9px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 155px;
+    overflow-y: auto;
+}
+
+.review-card {
+    background: #141414;
+    border: 1px solid #262218;
+    border-radius: 10px;
+    padding: 8px 10px;
+    text-align: right;
+}
+
+[dir="ltr"] .review-card {
+    text-align: left;
+}
+
+.review-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3px;
+}
+
+.review-author {
+    color: #C9A24D;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.review-stars {
+    color: #facc15;
+    font-size: 10px;
+}
+
+.review-text {
+    margin: 0;
+    color: #e5e7eb;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+#newReviewBox {
+    display: none;
+    margin-top: 10px;
+    background: #161616;
+    border: 1px solid #facc15;
+    border-radius: 10px;
+    padding: 9px;
+}
+
+#newReviewBox input {
+    padding: 8px;
+    font-size: 13px;
+    margin-bottom: 7px;
+    border-radius: 8px;
+}
+
+.review-submit-btn {
+    width: 100%;
+    background: #facc15;
+    color: #070707;
+    padding: 8px;
+    font-size: 13px;
+    border-radius: 8px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
 .header {
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 .header h1 {
     color: #facc15;
-    font-size: 24px;
+    font-size: 23px;
     margin: 0 0 6px;
 }
 
@@ -206,7 +313,6 @@ body {
     margin: 0;
     opacity: 0.85;
 }
-
 .input-group {
     margin-bottom: 16px;
 }
@@ -467,6 +573,37 @@ button:active {
         </a>
     </div>
 
+    <div class="reviews-section">
+        <div class="reviews-header">
+            <h4 id="txtReviewsTitle">⭐ آراء أصحاب المفاقس</h4>
+            <button type="button" class="add-review-btn" onclick="toggleReviewBox()" id="btnAddReview">+ أضف تقييمك</button>
+        </div>
+
+        <div class="reviews-list" id="reviewsList">
+            <div class="review-card">
+                <div class="review-top">
+                    <span class="review-author">إدارة مفقس البركة</span>
+                    <span class="review-stars">★★★★★</span>
+                </div>
+                <p class="review-text" id="revText1">"أداة جميلة جداً وسريعة، شكراً للمطور على هذا الإبداع."</p>
+            </div>
+
+            <div class="review-card">
+                <div class="review-top">
+                    <span class="review-author">أبو علي - مفقس النور</span>
+                    <span class="review-stars">★★★★★</span>
+                </div>
+                <p class="review-text" id="revText2">"أشكرك على هيك تحفة، أنقذتنا من الحسابات اليدوية والغلط أستاذ أمير!"</p>
+            </div>
+        </div>
+
+        <div id="newReviewBox">
+            <input type="text" id="revNameInput" maxlength="25" placeholder="اسمك أو اسم المفقس">
+            <input type="text" id="revMsgInput" maxlength="90" placeholder="اكتب رأيك أو تعليقك هنا...">
+            <button type="button" class="review-submit-btn" onclick="submitNewReview()" id="btnSubmitRev">نشر التعليق</button>
+        </div>
+    </div>
+
     <div class="header">
         <h1 id="txtTitle">🥚 حساب نسبة الخصوبة</h1>
         <p id="txtSubtitle">Hatchery Fertility Calculator</p>
@@ -532,6 +669,11 @@ const translations = {
         dir: "rtl",
         switchLang: "🌐 اللغة (عربي)",
         cvBtn: "📄 السيرة الذاتية",
+        reviewsTitle: "⭐ آراء أصحاب المفاقس",
+        addReview: "+ أضف تقييمك",
+        revNamePh: "اسمك أو اسم المفقس",
+        revMsgPh: "اكتب رأيك أو تعليقك هنا...",
+        submitRev: "نشر التعليق",
         title: "🥚 حساب نسبة الخصوبة",
         subtitle: "Hatchery Fertility Calculator",
         batchLabel: 'رقم الوجبة / نوع البيض <span class="opt-tag">(اختياري)</span>',
@@ -553,12 +695,18 @@ const translations = {
         downloadBtn: "⬇️ تنزيل",
         modalClose: "إغلاق",
         alertEmpty: "أدخل عدد الأقفاص أولاً",
+        alertRevEmpty: "يرجى كتابة تعليقك أولاً",
         imgFertilityLabel: "نسبة الخصوبة"
     },
     ku: {
         dir: "rtl",
         switchLang: "🌐 زمان (کوردی)",
         cvBtn: "📄 سیڤی (CV)",
+        reviewsTitle: "⭐ ڕای خاوەن هەڵهێنەرەکان",
+        addReview: "+ زیادکردنی ڕا",
+        revNamePh: "ناوت یان ناوی هەڵهێنەر",
+        revMsgPh: "ڕا یان پەیامەکەت لێرە بنووسە...",
+        submitRev: "بڵاوکردنەوەی پەیام",
         title: "🥚 هەژمارکردنی ڕێژەی پیتاندن",
         subtitle: "حاسیبەی زیرەکی هەڵهێنەر",
         batchLabel: 'ژمارەی وەجبە / جۆری هێلکە <span class="opt-tag">(ئارەزوومەندانە)</span>',
@@ -580,12 +728,18 @@ const translations = {
         downloadBtn: "⬇️ داگرتن",
         modalClose: "داخستن",
         alertEmpty: "سەرەتا ژمارەی قەفەسەکان بنووسە",
+        alertRevEmpty: "تکایە سەرەتا پەیامەکەت بنووسە",
         imgFertilityLabel: "ڕێژەی پیتاندن"
     },
     en: {
         dir: "ltr",
         switchLang: "🌐 Language (EN)",
         cvBtn: "📄 My CV",
+        reviewsTitle: "⭐ Hatchery Reviews",
+        addReview: "+ Add Review",
+        revNamePh: "Your name or Hatchery name",
+        revMsgPh: "Write your feedback here...",
+        submitRev: "Post Review",
         title: "🥚 Fertility Calculator",
         subtitle: "Hatchery Fertility Calculator",
         batchLabel: 'Batch No. / Egg Type <span class="opt-tag">(Optional)</span>',
@@ -607,6 +761,7 @@ const translations = {
         downloadBtn: "⬇️ Download",
         modalClose: "Close",
         alertEmpty: "Please enter the number of cages first",
+        alertRevEmpty: "Please write your feedback first",
         imgFertilityLabel: "Fertility Rate"
     }
 };
@@ -635,6 +790,11 @@ function setLanguage(lang) {
 
     document.getElementById("btnSwitchLang").textContent = t.switchLang;
     document.getElementById("txtCvBtn").textContent = t.cvBtn;
+    document.getElementById("txtReviewsTitle").textContent = t.reviewsTitle;
+    document.getElementById("btnAddReview").textContent = t.addReview;
+    document.getElementById("revNameInput").placeholder = t.revNamePh;
+    document.getElementById("revMsgInput").placeholder = t.revMsgPh;
+    document.getElementById("btnSubmitRev").textContent = t.submitRev;
     document.getElementById("txtTitle").textContent = t.title;
     document.getElementById("txtSubtitle").textContent = t.subtitle;
     document.getElementById("lblBatch").innerHTML = t.batchLabel;
@@ -658,6 +818,37 @@ function setLanguage(lang) {
     langModal.style.display = "none";
 }
 
+function toggleReviewBox() {
+    const box = document.getElementById("newReviewBox");
+    box.style.display = box.style.display === "block" ? "none" : "block";
+}
+
+function submitNewReview() {
+    const t = translations[currentLang];
+    const nameVal = document.getElementById("revNameInput").value.trim() || "زائر كريم";
+    const msgVal = document.getElementById("revMsgInput").value.trim();
+
+    if (!msgVal) {
+        alert(t.alertRevEmpty);
+        return;
+    }
+
+    const list = document.getElementById("reviewsList");
+    const card = document.createElement("div");
+    card.className = "review-card";
+    card.innerHTML = `
+        <div class="review-top">
+            <span class="review-author">${nameVal.replace(/</g, "&lt;")}</span>
+            <span class="review-stars">★★★★★</span>
+        </div>
+        <p class="review-text">"${msgVal.replace(/</g, "&lt;")}"</p>
+    `;
+
+    list.prepend(card);
+    document.getElementById("revNameInput").value = "";
+    document.getElementById("revMsgInput").value = "";
+    document.getElementById("newReviewBox").style.display = "none";
+}
 function openHelpModal() {
     helpModal.style.display = "flex";
 }

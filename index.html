@@ -1026,80 +1026,92 @@ function showAndSaveImage() {
     const canvas = document.createElement("canvas");
     canvas.width = width * scale;
     canvas.height = height * scale;
-
-    const ctx = canvas.getContext("2d");
+const ctx = canvas.getContext("2d");
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = "#111111";
+    // الخلفية الرئيسية للصورة باللون العنابي الملكي
+    ctx.fillStyle = "#5f1e2f";
     ctx.fillRect(0, 0, width, height);
 
+    // الإطار الخارجي للصورة
     drawRoundedRect(ctx, 8, 8, width - 16, height - 16, 18);
     ctx.lineWidth = 1.5;
-    ctx.strokeStyle = "#3B3324";
+    ctx.strokeStyle = "#b86b7f";
     ctx.stroke();
 
+    // العنوان الرئيسي
     ctx.textAlign = "center";
-    ctx.fillStyle = "#C9A24D";
+    ctx.fillStyle = "#ffffff";
     ctx.font = "bold 23px Arial, sans-serif";
     ctx.fillText("🥚 Hatchery Report", width / 2, 52);
 
-    ctx.fillStyle = "#8F7134";
+    // العنوان الفرعي
+    ctx.fillStyle = "#f3dce2";
     ctx.font = "bold 12px Arial, sans-serif";
     ctx.fillText("FERTILITY RESULT", width / 2, 74);
 
+    // مستطيل رقم الوجبة (إن وجد)
     if (hasBatch) {
         drawRoundedRect(ctx, 40, 88, width - 80, 32, 8);
-        ctx.fillStyle = "#241E12";
+        ctx.fillStyle = "#42121f";
         ctx.fill();
         ctx.lineWidth = 1;
-        ctx.strokeStyle = "#C9A24D";
+        ctx.strokeStyle = "#e8c5ce";
         ctx.stroke();
 
-        ctx.fillStyle = "#E8D19A";
+        ctx.fillStyle = "#ffffff";
         ctx.font = "bold 14px Arial, sans-serif";
         ctx.fillText(batchText, width / 2, 109);
     }
 
+    // الصندوق الأوسط للنتيجة
     const boxY = 98 + extraOffset;
     drawRoundedRect(ctx, 25, boxY, width - 50, 165, 15);
-    ctx.fillStyle = "#1C1C1C";
+    ctx.fillStyle = "#42121f";
     ctx.fill();
     ctx.lineWidth = 1.5;
-    ctx.strokeStyle = "#3B3324";
+    ctx.strokeStyle = "#d49aa8";
     ctx.stroke();
 
-    ctx.fillStyle = "#C9A24D";
+    // نص نسبة الخصوبة
+    ctx.fillStyle = "#f3dce2";
     ctx.font = "bold 16px Arial, sans-serif";
     ctx.fillText(t.imgFertilityLabel, width / 2, boxY + 40);
 
-    ctx.fillStyle = "#E8D19A";
+    // رقم النسبة المئوية الكبير
+    ctx.fillStyle = "#ffffff";
     ctx.font = "bold 54px Arial, sans-serif";
     ctx.fillText(finalPercentage, width / 2, boxY + 117);
 
+    // خط الفوتر الفاصل
     const footerY = 290 + extraOffset;
     ctx.beginPath();
     ctx.moveTo(25, footerY);
     ctx.lineTo(width - 25, footerY);
-    ctx.strokeStyle = "#3B3324";
+    ctx.strokeStyle = "#9e4b61";
     ctx.lineWidth = 1;
     ctx.stroke();
 
-    ctx.fillStyle = "#C9A24D";
+    // الاسم والتخصص
+    ctx.fillStyle = "#ffffff";
     ctx.font = "bold 17px Arial, sans-serif";
     ctx.fillText("Amir Hassan", width / 2, footerY + 34);
 
-    ctx.fillStyle = "#B7B0A0";
+    ctx.fillStyle = "#e8cdd4";
     ctx.font = "13px Arial, sans-serif";
     ctx.fillText("Programmer & Developer", width / 2, footerY + 58);
 
+    // أرقام الهاتف
     ctx.direction = "ltr";
-    ctx.fillStyle = "#E8D19A";
+    ctx.fillStyle = "#ffffff";
     ctx.font = "bold 13px Arial, sans-serif";
     ctx.fillText("+964 7512535942", width / 2, footerY + 88);
 
-    ctx.fillStyle = "#9E9685";
+    ctx.fillStyle = "#f3dce2";
     ctx.font = "bold 13px Arial, sans-serif";
     ctx.fillText("+964 773405****", width / 2, footerY + 112);
+
+
 
     canvas.toBlob(function(blob) {
         if (!blob) return;

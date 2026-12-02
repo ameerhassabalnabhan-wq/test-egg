@@ -1020,7 +1020,7 @@ const ctx = canvas.getContext("2d");
     ctx.scale(scale, scale);
     const ctx = canvas.getContext("2d");
     ctx.scale(scale, scale);
-
+    
     ctx.fillStyle = "#111111";
     ctx.fillRect(0, 0, width, height);
 
@@ -1091,9 +1091,7 @@ const ctx = canvas.getContext("2d");
     ctx.fillStyle = "#9E9685";
     ctx.font = "bold 13px Arial, sans-serif";
     ctx.fillText("+964 773405****", width / 2, footerY + 112);
-
-  
-
+    
     canvas.toBlob(function(blob) {
         if (!blob) return;
 

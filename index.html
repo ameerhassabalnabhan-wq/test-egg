@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Hatchery Fertility Calculator - Amir Hassan</title>
-
 <style>
 * {
     box-sizing: border-box;
@@ -29,7 +28,7 @@ html, body {
 body {
     padding: 20px;
     font-family: Arial, Tahoma, sans-serif;
-    background: #353535;
+    background: linear-gradient(135deg, #42121f, #260911);
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -41,7 +40,7 @@ body {
     display: flex;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.96);
+    background: rgba(38, 9, 17, 0.96);
     z-index: 20000;
     justify-content: center;
     align-items: center;
@@ -49,24 +48,25 @@ body {
 }
 
 .lang-box {
-    background: #111111;
-    border: 1.5px solid #facc15;
+    background: #5f1e2f;
+    border: 1.5px solid #e8c5ce;
     border-radius: 22px;
     padding: 28px 22px;
     max-width: 380px;
     width: 100%;
     text-align: center;
-    box-shadow: 0 12px 35px rgba(0,0,0,0.8);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
 }
 
 .lang-box h2 {
     margin: 0 0 8px;
-    color: #facc15;
+    color: #ffffff;
     font-size: 20px;
 }
+
 .lang-box p {
     margin: 0 0 22px;
-    color: #cbd5e1;
+    color: #f3dce2;
     font-size: 13px;
     line-height: 1.5;
 }
@@ -80,9 +80,9 @@ body {
 .lang-choice-btn {
     width: 100%;
     padding: 15px;
-    background: #1c1c1c;
-    color: #E8D19A;
-    border: 1px solid #C9A24D;
+    background: #42121f;
+    color: #ffffff;
+    border: 1px solid #d49aa8;
     border-radius: 14px;
     font-size: 17px;
     font-weight: bold;
@@ -91,18 +91,19 @@ body {
 }
 
 .lang-choice-btn:active {
-    background: #C9A24D;
-    color: #070707;
+    background: #ffffff;
+    color: #5f1e2f;
     transform: scale(0.98);
 }
 
 .container {
     width: 100%;
     max-width: 430px;
-    background: #070707;
+    background: #5f1e2f;
+    border: 1px solid #7a2b40;
     padding: 22px;
     border-radius: 22px;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
 }
 
 .top-lang-bar {
@@ -112,9 +113,9 @@ body {
 }
 
 .switch-lang-btn {
-    background: #1a1a1a;
-    color: #facc15;
-    border: 1px solid #3f3f46;
+    background: #42121f;
+    color: #ffffff;
+    border: 1px solid #9e4b61;
     padding: 6px 12px;
     border-radius: 8px;
     font-size: 12px;
@@ -123,8 +124,8 @@ body {
 }
 
 .profile-card {
-    background: linear-gradient(145deg, #161616, #0d0d0d);
-    border: 1px solid #C9A24D;
+    background: linear-gradient(145deg, #4b1523, #3a0e1a);
+    border: 1px solid #b86b7f;
     border-radius: 16px;
     padding: 12px 14px;
     margin-bottom: 14px;
@@ -145,8 +146,8 @@ body {
     height: 48px;
     border-radius: 50%;
     object-fit: cover;
-    border: 2px solid #facc15;
-    box-shadow: 0 2px 10px rgba(250, 204, 21, 0.3);
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     flex-shrink: 0;
 }
 
@@ -160,42 +161,43 @@ body {
 
 .profile-info h2 {
     margin: 0;
-    color: #E8D19A;
+    color: #ffffff;
     font-size: 16px;
 }
 
 .profile-info span {
     display: block;
     margin-top: 3px;
-    color: #9ca3af;
+    color: #e8cdd4;
     font-size: 11px;
 }
 
 .cv-btn {
-    background: #C9A24D;
-    color: #070707;
+    background: #ffffff;
+    color: #5f1e2f;
     text-decoration: none;
     padding: 9px 12px;
     border-radius: 10px;
     font-weight: bold;
     font-size: 12px;
     white-space: nowrap;
-    box-shadow: 0 4px 12px rgba(201, 162, 77, 0.25);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     transition: transform 0.15s ease, background 0.15s ease;
     flex-shrink: 0;
 }
 
 .cv-btn:active {
     transform: scale(0.96);
-    background: #b58e3b;
+    background: #f3e4e8;
 }
-/* قسم التعليقات بعد السيرة الذاتية مباشرة */
+
+/* قسم التعليقات */
 .reviews-section {
     margin-top: 0;
     margin-bottom: 20px;
     padding: 12px;
-    background: #0d0d0d;
-    border: 1px solid #2e291e;
+    background: #42121f;
+    border: 1px solid #8a3a4f;
     border-radius: 16px;
 }
 
@@ -208,14 +210,14 @@ body {
 
 .reviews-header h4 {
     margin: 0;
-    color: #facc15;
+    color: #ffffff;
     font-size: 13px;
 }
 
 .add-review-btn {
-    background: #1a1a1a;
-    color: #E8D19A;
-    border: 1px solid #C9A24D;
+    background: #5f1e2f;
+    color: #ffffff;
+    border: 1px solid #d49aa8;
     padding: 4px 9px;
     border-radius: 8px;
     font-size: 11px;
@@ -232,8 +234,8 @@ body {
 }
 
 .review-card {
-    background: #141414;
-    border: 1px solid #262218;
+    background: #521827;
+    border: 1px solid #7d3246;
     border-radius: 10px;
     padding: 8px 10px;
     text-align: right;
@@ -251,19 +253,19 @@ body {
 }
 
 .review-author {
-    color: #C9A24D;
+    color: #f5d0da;
     font-size: 11px;
     font-weight: bold;
 }
 
 .review-stars {
-    color: #facc15;
+    color: #ffd54f;
     font-size: 10px;
 }
 
 .review-text {
     margin: 0;
-    color: #e5e7eb;
+    color: #ffffff;
     font-size: 12px;
     line-height: 1.45;
 }
@@ -271,8 +273,8 @@ body {
 #newReviewBox {
     display: none;
     margin-top: 10px;
-    background: #161616;
-    border: 1px solid #facc15;
+    background: #3a0e1a;
+    border: 1px solid #d49aa8;
     border-radius: 10px;
     padding: 9px;
 }
@@ -286,8 +288,8 @@ body {
 
 .review-submit-btn {
     width: 100%;
-    background: #facc15;
-    color: #070707;
+    background: #ffffff;
+    color: #5f1e2f;
     padding: 8px;
     font-size: 13px;
     border-radius: 8px;
@@ -302,17 +304,18 @@ body {
 }
 
 .header h1 {
-    color: #facc15;
+    color: #ffffff;
     font-size: 23px;
     margin: 0 0 6px;
 }
 
 .header p {
-    color: #ffffff;
+    color: #f3dce2;
     font-size: 13px;
     margin: 0;
-    opacity: 0.85;
+    opacity: 0.9;
 }
+
 .input-group {
     margin-bottom: 16px;
 }
@@ -327,7 +330,7 @@ body {
 label {
     display: block;
     margin-bottom: 8px;
-    color: #facc15;
+    color: #ffffff;
     font-weight: bold;
     font-size: 15px;
 }
@@ -338,7 +341,7 @@ label {
 
 label span.opt-tag {
     font-size: 12px;
-    color: #fde047;
+    color: #f3dce2;
     font-weight: normal;
     opacity: 0.85;
 }
@@ -348,8 +351,8 @@ label span.opt-tag {
     height: 24px;
     padding: 0;
     border-radius: 50%;
-    background: #facc15;
-    color: #070707;
+    background: #ffffff;
+    color: #5f1e2f;
     font-size: 14px;
     font-weight: bold;
     display: inline-flex;
@@ -357,28 +360,30 @@ label span.opt-tag {
     justify-content: center;
     border: none;
     cursor: pointer;
-    box-shadow: 0 2px 6px rgba(250, 204, 21, 0.35);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
 input {
     width: 100%;
     padding: 14px;
     font-size: 18px;
-    border: 1px solid #dbe5df;
+    border: 1px solid #d49aa8;
     border-radius: 12px;
     outline: none;
-    background: #f9fbfa;
+    background: #feffff;
+    color: #333;
 }
 
 input:focus {
-    border-color: #facc15;
+    border-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
 }
 
 .status-box {
     margin-top: 18px;
-    background: #141414;
-    border: 1px dashed #facc15;
-    color: #E8D19A;
+    background: #42121f;
+    border: 1px dashed #d49aa8;
+    color: #ffffff;
     padding: 16px 14px;
     border-radius: 16px;
     text-align: center;
@@ -387,13 +392,13 @@ input:focus {
 .status-box h3 {
     margin: 0;
     font-size: 14px;
-    color: #facc15;
+    color: #ffffff;
 }
 
 .status-box p {
     margin: 8px 0 0;
     font-size: 13px;
-    color: #cbd5e1;
+    color: #f3dce2;
 }
 
 .buttons {
@@ -413,13 +418,14 @@ button.action-btn {
 }
 
 .capture {
-    background: #1b6042;
-    color: white;
+    background: #ffffff;
+    color: #5f1e2f;
 }
 
 .reset {
-    background: #e9efeb;
-    color: #345341;
+    background: #42121f;
+    color: #ffffff;
+    border: 1px solid #9e4b61 !important;
 }
 
 button:active {
@@ -430,7 +436,7 @@ button:active {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.88);
+    background: rgba(38, 9, 17, 0.88);
     z-index: 10000;
     justify-content: center;
     align-items: center;
@@ -438,33 +444,33 @@ button:active {
 }
 
 .help-card {
-    background: #141414;
-    border: 1.5px solid #facc15;
+    background: #5f1e2f;
+    border: 1.5px solid #e8c5ce;
     border-radius: 18px;
     padding: 22px 18px;
     max-width: 360px;
     width: 100%;
     text-align: center;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
 }
 
 .help-card h4 {
     margin: 0 0 12px;
-    color: #facc15;
+    color: #ffffff;
     font-size: 18px;
 }
 
 .help-card p {
     margin: 0 0 18px;
-    color: #f3f4f6;
+    color: #f3dce2;
     font-size: 14px;
     line-height: 1.7;
 }
 
 .help-card button {
     width: 100%;
-    background: #facc15;
-    color: #070707;
+    background: #ffffff;
+    color: #5f1e2f;
     padding: 12px;
     font-size: 15px;
     border-radius: 10px;
@@ -477,7 +483,7 @@ button:active {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.95);
+    background: rgba(38, 9, 17, 0.95);
     z-index: 9999;
     justify-content: center;
     align-items: center;
@@ -489,13 +495,14 @@ button:active {
     max-width: 100%;
     max-height: 70vh;
     border-radius: 18px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    border: 2px solid #e8c5ce;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
     pointer-events: auto;
     -webkit-touch-callout: default;
 }
 
 #previewModal p {
-    color: #E8D19A;
+    color: #f3dce2;
     font-size: 14px;
     margin: 15px 0;
     text-align: center;
@@ -522,13 +529,14 @@ button:active {
 }
 
 .download-btn {
-    background: #1b6042;
-    color: white;
+    background: #ffffff;
+    color: #5f1e2f;
 }
 
 .close-btn {
-    background: #ff5050;
-    color: white;
+    background: #42121f;
+    color: #ffffff;
+    border: 1px solid #d49aa8 !important;
 }
 
 @media (max-width: 380px) {
@@ -538,17 +546,19 @@ button:active {
     .profile-info h2 { font-size: 14px; }
     .cv-btn { padding: 8px 10px; font-size: 11px; }
 }
-    .delete-rev-btn {
+
+.delete-rev-btn {
     background: transparent;
     border: none;
-    color: #ef4444;
+    color: #ffb3c1;
     font-size: 13px;
     cursor: pointer;
     padding: 0 4px;
     margin-right: 6px;
 }
-
 </style>
+
+
 </head>
 <body oncontextmenu="return false;">
 
